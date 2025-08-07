@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خطة قراءة سورة البقرة</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+    }
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    .status {
+      cursor: pointer;
+      font-size: 20px;
+      transition: color 0.3s ease;
+    }
+    .checked {
+      color: green;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      font-size: 18px;
+      z-index: 1000;
+    }
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>خطة قراءة سورة البقرة</h1>
+</header>
+
+<table>
+  <thead>
+    <tr>
+      <th>الساعة</th>
+      <th>الصفحات</th>
+      <th>تم الإنجاز؟</th>
+      <th>ملاحظات</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>الساعة 1</td>
+      <td>1 - 9</td>
+      <td class="status" onclick="toggleStatus(this)">⬜</td>
+      <td>ابدأ بالبسملة واستشعر نية التدبر</td>
+    </tr>
+    <tr>
+      <td>الساعة 2</td>
+      <td>10 - 18</td>
+      <td class="status" onclick="toggleStatus(this)">⬜</td>
+      <td>ركز على المعاني وكرر الآيات المهمة</td>
+    </tr>
+    <tr>
+      <td>الساعة 3</td>
+      <td>19 - 27</td>
+      <td class="status" onclick="toggleStatus(this)">⬜</td>
+      <td>تابع بنفس النية وحافظ على الخشوع</td>
+    </tr>
+    <tr>
+      <td>الساعة 4</td>
+      <td>28 - 35</td>
+      <td class="status" onclick="toggleStatus(this)">⬜</td>
+      <td>اجعل قراءتك تقربك من الله</td>
+    </tr>
+    <tr>
+      <td>الساعة 5</td>
+      <td>36 - 42</td>
+      <td class="status" onclick="toggleStatus(this)">⬜</td>
+      <td>اختم بدعاء أن ينير الله قلبك بهذه السورة</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="popup" id="popupMessage">✅ أحسنت! أكمل لتنال الأجر 💚</div>
+
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfZyz_LoSTaYkucZuaEBBbHcwSJLHjRAUlJgIKOp1iVEH5JLg/viewform?usp=header" width="640" height="259" frameborder="0" marginheight="0" marginwidth="0">جارٍ التحميل…</iframe>
+
+<script>
+  function toggleStatus(cell) {
+    if (cell.innerText === '⬜') {
+      cell.innerText = '✅';
+      cell.classList.add('checked');
+      showPopup();
+    } else {
+      cell.innerText = '⬜';
+      cell.classList.remove('checked');
+    }
+  }
+
+  function showPopup() {
+    const popup = document.getElementById("popupMessage");
+    popup.style.display = "block";
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
